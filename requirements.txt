@@ -1,0 +1,6 @@
+# Shared dependencies for Weeks 10-14. Keep tested version pins if your existing repo has them.
+streamlit>=1.35,<2
+google-genai>=1.0,<3
+python-dotenv>=1.0,<2
+requests>=2.31,<3
+pydantic>=2.0,<3
