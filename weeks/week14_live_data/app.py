@@ -17,7 +17,7 @@ WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
 
 # CHECKPOINT 1: What does timeout prevent?
 # BLANK 1: Wait at most 10 seconds for the weather service.
-TIMEOUT_SECONDS = _____
+TIMEOUT_SECONDS = 10
 
 
 def get_weather(latitude, longitude):
@@ -39,8 +39,8 @@ def get_weather(latitude, longitude):
     # BLANK 2: The API field for temperature at 2 meters.
     # BLANK 3: The API field for wind speed at 10 meters.
     return {
-        "temperature_c": current["_____"],
-        "wind_kmh": current["_____"],
+        "temperature_c": current["temperature_2m"],
+        "wind_kmh": current["wind_speed_10m"],
     }
 
 
@@ -50,7 +50,7 @@ def explain_weather(facts, activity):
     # CHECKPOINT 4: Facts come from the weather API. Interpretation comes from Gemini.
     # BLANK 6: Which variable describes what the student wants to do outside?
     prompt = f"""
-You explain weather measurements to a high-school student planning a {_____}.
+You explain weather measurements to a high-school student planning a {activity}.
 Use ONLY the following facts: {facts}.
 Explain the temperature and wind in 2-3 short sentences.
 Do not invent weather conditions, rain, alerts, forecasts, or safety guarantees.
@@ -97,12 +97,12 @@ if st.button("Explain weather"):
 
     st.subheader("1. Raw weather facts")
     # BLANK 4: Which Streamlit method displays dictionaries as JSON?
-    st._____(facts)
+    st.json(facts)
     # BLANK 5: Name the source of the live weather measurements.
     if use_sample:
         st.caption(f"Data source: {source_label}")
     else:
-        st.caption("Data source: _____")
+        st.caption("Data source: Open-Meteo")
 
     st.subheader("2. Gemini explanation")
     if not activity:
